@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA VI - Index des guides : tableau de bord</title>
+<style>
+:root{
+  --bg:#0e1116; --panel:#151b23; --panel2:#1b232e; --line:#28323f; --tx:#e8edf3; --mut:#93a3b5;
+  --pink:#ff4d8d; --gold:#e8b23a; --green:#37c26e; --red:#ff5a5a; --blue:#4aa3ff; --purple:#a97bff; --cyan:#39c5cf;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:rgba(14,17,22,.96)}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 0}
+.topbar h1{font-size:18px;margin:0;flex:1 1 260px}
+.topbar .sub{color:var(--mut);font-size:13px;flex:1 1 100%}
+.gbarbox{flex:1 1 220px}
+.gbar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.gbar>span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .3s}
+.gnum{color:var(--mut);font-size:12px;margin-top:4px}
+main{padding:22px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 18px}
+.card .head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.card .head h2{font-size:17px;margin:0;flex:1 1 240px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.4px;padding:3px 9px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
+.badge.b1{color:var(--cyan);border-color:var(--cyan)}
+.badge.b2{color:var(--pink);border-color:var(--pink)}
+.card .where{color:var(--mut);font-size:13px;margin:6px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 14px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.stat .v{font-size:17px;font-weight:600}
+.stat .l{color:var(--mut);font-size:12px}
+.bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.bar>span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .3s}
+.pct{font-size:13px;color:var(--mut)}
+.pct b{color:var(--tx);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;border:1px solid var(--blue);color:var(--blue);font-weight:600;font-size:14px}
+.btn:hover{background:rgba(74,163,255,.12);text-decoration:none}
+.btn.small{padding:5px 10px;font-size:12px;color:var(--mut);border-color:var(--line);font-weight:400}
+.btn.small:hover{color:var(--red);border-color:var(--red);background:transparent}
+.note{color:var(--mut);font-size:13px;border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:8px 0 18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+button.act{background:var(--panel2);border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:8px 14px;font-size:13px;cursor:pointer}
+button.act:hover{border-color:var(--blue);color:var(--blue)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:14px 0 26px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+<h1>GTA VI : index des guides et tableau de bord</h1>
+<div class="gbarbox">
+<div class="gbar"><span id="gbar"></span></div>
+<div class="gnum" id="gnum">0 / 240 fiches cochées</div>
+</div>
+<div class="sub">Progression cumulée des deux checklists, lue depuis la sauvegarde locale de ce navigateur. Les liens ouvrent les guides chapitre par chapitre.</div>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<button class="act" id="refresh" type="button">Rafraîchir les compteurs</button>
+<span class="gnum">Les compteurs se mettent aussi à jour seuls quand les guides sont ouverts dans un autre onglet du même navigateur.</span>
+</div>
+
+<section class="card" id="c1">
+<div class="head"><span class="badge b1">CHAPITRE 1</span><h2>« Just Like Paradise » : guide exhaustif et checklist intégrale</h2></div>
+<p class="where">Comté de Leonida Keys : Amber, Vice Beach et la grande pêche. De la partie de pêche au piège à touristes.</p>
+<div class="stats">
+<div class="stat"><div class="v" id="c1-total">126</div><div class="l">fiches</div></div>
+<div class="stat"><div class="v" id="c1-obl">49</div><div class="l">obligatoires</div></div>
+<div class="stat"><div class="v" id="c1-tmp">33</div><div class="l">manquables temporaires</div></div>
+<div class="stat"><div class="v" id="c1-col">39</div><div class="l">collectibles</div></div>
+</div>
+<div class="bar"><span id="c1-bar"></span></div>
+<div class="pct" id="c1-pct">0 % complété, <b>0</b> fiches cochées sur 126</div>
+<div class="acts">
+<a class="btn" id="c1-open" href="gta6-chapitre-1-checklist.html">Ouvrir le guide du chapitre 1</a>
+<button class="btn small" type="button" id="c1-reset">Réinitialiser cette progression</button>
+</div>
+</section>
+
+<section class="card" id="c2">
+<div class="head"><span class="badge b2">CHAPITRE 2</span><h2>« Paradise Lost » : guide exhaustif et checklist intégrale</h2></div>
+<p class="where">Starlet Motel, Port Gellhorn, comté de Kelly : 13 missions, 4 boulots, le PNR du motel et les $15,000.</p>
+<div class="stats">
+<div class="stat"><div class="v" id="c2-total">114</div><div class="l">fiches</div></div>
+<div class="stat"><div class="v" id="c2-obl">22</div><div class="l">obligatoires</div></div>
+<div class="stat"><div class="v" id="c2-tmp">28</div><div class="l">manquables temporaires</div></div>
+<div class="stat"><div class="v" id="c2-col">17</div><div class="l">collectibles</div></div>
+</div>
+<div class="bar"><span id="c2-bar"></span></div>
+<div class="pct" id="c2-pct">0 % complété, <b>0</b> fiches cochées sur 114</div>
+<div class="acts">
+<a class="btn" id="c2-open" href="gta6-chapitre-2-checklist.html">Ouvrir le guide du chapitre 2</a>
+<button class="btn small" type="button" id="c2-reset">Réinitialiser cette progression</button>
+</div>
+</section>
+
+<p class="note">Noms de fichiers attendus à côté de cette page : gta6-chapitre-1-checklist.html et gta6-chapitre-2-checklist.html. Si vos fichiers publiés portent d’autres noms, corrigez les deux liens Ouvrir ou la constante FILES en tête de script.</p>
+</main>
+<footer><div class="wrap">
+Checklists vérifiées et croisées le 11 décembre 2026. La progression est enregistrée par le navigateur (stockage local), par chapitre : rien ne part sur un serveur, et changer d’ordinateur ou de navigateur remet les compteurs à zéro.
+</div></footer>
+<script>
+(function(){
+"use strict";
+var FILES={
+  c1:"gta6-chapitre-1-checklist.html",
+  c2:"gta6-chapitre-2-checklist.html"
+};
+var KEYS={c1:"gta6c1-checklist-v1",c2:"gta6c2-checklist-v1"};
+var TOTALS={c1:126,c2:114};
+function done(key){
+  try{
+    var raw=localStorage.getItem(key);
+    if(!raw)return 0;
+    var o=JSON.parse(raw),n=0,k;
+    for(k in o){if(Object.prototype.hasOwnProperty.call(o,k)&&o[k])n++;}
+    return n;
+  }catch(e){return 0;}
+}
+function pct(d,t){return t?Math.round(d*100/t):0;}
+function render(){
+  var d1=done(KEYS.c1),d2=done(KEYS.c2),t1=TOTALS.c1,t2=TOTALS.c2;
+  var g=d1+d2,gt=t1+t2;
+  document.getElementById("gbar").style.width=pct(g,gt)+"%";
+  document.getElementById("gnum").textContent=g+" / "+gt+" fiches cochées ("+pct(g,gt)+" %)";
+  document.getElementById("c1-bar").style.width=pct(d1,t1)+"%";
+  document.getElementById("c1-pct").innerHTML=pct(d1,t1)+" % complété, <b>"+d1+"</b> fiches cochées sur "+t1;
+  document.getElementById("c2-bar").style.width=pct(d2,t2)+"%";
+  document.getElementById("c2-pct").innerHTML=pct(d2,t2)+" % complété, <b>"+d2+"</b> fiches cochées sur "+t2;
+  document.getElementById("c1-open").setAttribute("href",FILES.c1);
+  document.getElementById("c2-open").setAttribute("href",FILES.c2);
+}
+function reset(which){
+  var label=which==="c1"?"du chapitre 1":"du chapitre 2";
+  if(!window.confirm("Effacer toute la progression "+label+" sur ce navigateur ?")){
+    return;
+  }
+  try{localStorage.removeItem(KEYS[which]);}catch(e){}
+  render();
+}
+document.getElementById("refresh").addEventListener("click",render);
+document.getElementById("c1-reset").addEventListener("click",function(){reset("c1");});
+document.getElementById("c2-reset").addEventListener("click",function(){reset("c2");});
+window.addEventListener("storage",render);
+render();
+})();
+</script>
+</body>
+</html>
